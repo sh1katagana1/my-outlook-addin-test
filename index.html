@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>My Simple Add-in</title>
+    <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js" type="text/javascript"></script>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; padding: 20px; }
+        button { background: #0078d4; color: white; border: none; padding: 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h3>Welcome to My Add-in</h3>
+    <p id="user-name">Loading...</p>
+    <button onclick="sayHi()">Click Me</button>
+
+    <script>
+        // Office.onReady runs when Outlook is ready to talk to the JS
+        Office.onReady(function (info) {
+            if (info.host === Office.HostType.Outlook) {
+                const user = Office.context.mailbox.userProfile.displayName;
+                document.getElementById('user-name').innerText = "Hello, " + user + "!";
+            }
+        });
+
+        function sayHi() {
+            alert("This alert is running from your GitHub code!");
+        }
+    </script>
+</body>
+</html>
